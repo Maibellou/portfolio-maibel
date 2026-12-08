@@ -6,8 +6,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Proyecto Hexagramia</title>
 
-    <!-- Tipografías Adobe Fonts -->
-    <link rel="stylesheet" href="https://use.typekit.net/peb6eoi.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/iej4ifd.css">
 
     <!-- Swiper -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
@@ -19,13 +21,13 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        nasalization: ['nasalization', 'sans-serif'],
-                        sofia: ['sofia-pro-soft', 'sans-serif'],
+                        nasalization: ['aquavit', 'Space Grotesk', 'Inter', 'sans-serif'],
+                        sofia: ['finalsix', 'Inter', 'sans-serif'],
                     },
                     colors: {
                         brand: {
-                            bg: '#11072F',
-                            text: '#FFFFFF',
+                            bg: '#0a0a0f',
+                            text: '#f0f0f5',
                             principal: '#00BAB6',
                             secundario: '#A846C0',
                             accent: '#06F85A'
@@ -39,27 +41,19 @@
     <link rel="stylesheet" href="../style_portfolio.css" />
 </head>
 
-<body class="bg-brand-bg text-brand-text font-sofia antialiased relative">
+<body class="cs-unified bg-brand-bg text-brand-text font-sofia antialiased relative">
 
-    <!-- FONDOS GRADIENTES -->
-    <div class="absolute -z-10 inset-0 overflow-hidden">
-        <div class="glow-blob animate-glow-1 -top-32 -left-16 w-96 h-96 md:w-[32rem] md:h-[32rem]"
-            style="background: rgba(0,186,182,0.08)"></div>
-        <div class="glow-blob animate-glow-2 top-60 -right-20 w-[28rem] h-[28rem] md:w-[45rem] md:h-[45rem]"
-            style="background: rgba(168,70,192,0.10)"></div>
-        <div class="glow-blob animate-glow-3 top-1/3 left-0 w-[24rem] h-[24rem] md:w-[35rem] md:h-[35rem]"
-            style="background: rgba(6,248,90,0.06)"></div>
-        <div class="glow-blob animate-glow-1 top-1/2 right-0 w-[24rem] h-[24rem] md:w-[35rem] md:h-[35rem]"
-            style="background: rgba(0,186,182,0.08)"></div>
-        <div class="glow-blob animate-glow-2 bottom-80 -left-12 w-96 h-96 md:w-[32rem] md:h-[32rem]"
-            style="background: rgba(168,70,192,0.08)"></div>
-        <div class="glow-blob animate-glow-3 -bottom-40 -right-10 w-[28rem] h-[28rem] md:w-[40rem] md:h-[40rem]"
-            style="background: rgba(6,248,90,0.08)"></div>
+    <div class="mesh-bg" aria-hidden="true">
+      <div class="mesh-blob mesh-blob--1"></div>
+      <div class="mesh-blob mesh-blob--2"></div>
+      <div class="mesh-blob mesh-blob--3"></div>
+      <div class="mesh-blob mesh-blob--4"></div>
     </div>
+    <div class="noise-overlay" aria-hidden="true"></div>
 
     <!-- Header -->
     <header class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
-        <a href="../index.html" class="text-brand-text/70 hover:text-brand-text transition font-bold">← Volver a
+        <a href="../index.html" class="cs-link">← Volver a
             proyectos</a>
     </header>
 
@@ -67,30 +61,28 @@
     <section class="max-w-6xl mx-auto px-6 py-10 md:py-16">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
             <div>
-                <div class="inline-flex items-center gap-3 text-sm text-brand-text/80 mb-2">
-                    <span class="font-semibold">Diseño UX/UI & Branding</span>
+                <div class="cs-eyebrow inline-flex items-center gap-3 mb-2">
+                    <span>Diseño UX/UI & Branding</span>
                     <span class="opacity-60">•</span>
                     <span>2025</span>
                 </div>
 
-                <h1 class="text-4xl md:text-5xl leading-tight mb-2 font-nasalization">
+                <h1 class="cs-h1">
                     HEXAGRAMIA
                 </h1>
 
-                <p class="text-brand-text/80 mb-3">
+                <p class="cs-lead mb-3">
                     Branding y diseño UX/UI de la app, landing page, emails y filtros de realidad aumentada. Además
                     generación de imagenes y microanimaciones.
                 </p>
 
                 <div class="flex flex-wrap gap-2 mb-4">
-                    <span class="text-lg font-bold">Diseño UX/UI • Branding • Landing Web • Diseño Email • Filtros AR •
+                    <span class="cs-tags">Diseño UX/UI • Branding • Landing Web • Diseño Email • Filtros AR •
                         IA Creativa.</span>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
-                    <a href="#pantallas" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-brand-bg 
-           bg-gradient-to-t from-brand-principal to-brand-accent 
-           hover:opacity-90 transition shadow-soft">
+                    <a href="#pantallas" class="cs-btn cs-btn--primary">
                         Ver diseño App
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
@@ -106,14 +98,14 @@
 
     <!-- SOBRE EL PROYECTO -->
     <section id="sobre" class="max-w-6xl mx-auto px-6 py-10 md:py-14">
-        <h2 class="text-3xl md:text-4xl font-nasalization mb-4">Sobre el proyecto</h2>
+        <h2 class="cs-h2">Sobre el proyecto</h2>
 
-        <p>
+        <p class="cs-text">
             Hexagramia es una aplicación de música que combina creatividad y tecnología.
             Su propuesta se centra en dar a los usuarios la posibilidad de transformar canciones
             con voces de artistas mediante inteligencia artificial, explorar un catálogo de fusiones
             y generar sus propias versiones personalizadas.</p><br>
-        <p>
+        <p class="cs-text">
             Mi aporte comenzó desde la concepción de la marca: desarrollé el branding y la
             identidad visual de cero, creando un lenguaje gráfico único. Diseñé el UX/UI de
             la app en Figma, tanto en mobile como en desktop, y construí un completo UI Kit. Generé imagenes con
@@ -123,25 +115,25 @@
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-6">
-            <div class="p-5 rounded-2xl bg-white/10 shadow-soft md:col-span-1">
-                <p class="text-sm text-brand-text/60 mb-1">Rol</p>
-                <p class="font-semibold">Branding & UX/UI Design.</p>
+            <div class="p-5 rounded-2xl bg-[#111118] border border-white/10 shadow-soft md:col-span-1">
+                <p class="cs-label mb-1">Rol</p>
+                <p class="cs-text">Branding & UX/UI Design.</p>
             </div>
-            <div class="p-5 rounded-2xl bg-white/10 shadow-soft md:col-span-1">
-                <p class="text-sm text-brand-text/60 mb-1">Alcance</p>
-                <p class="font-semibold">App, Landing, Emails, AR, Identidad Visual.</p>
+            <div class="p-5 rounded-2xl bg-[#111118] border border-white/10 shadow-soft md:col-span-1">
+                <p class="cs-label mb-1">Alcance</p>
+                <p class="cs-text">App, Landing, Emails, AR, Identidad Visual.</p>
             </div>
-            <div class="p-5 rounded-2xl bg-white/10 shadow-soft md:col-span-2">
-                <p class="text-sm text-brand-text/60 mb-1">Herramientas</p>
-                <p class="font-semibold">Figma, Brevo, Spark AR, Stable Diffusion, Adobe Suite (Ps, Ai, Ae, Me).</p>
+            <div class="p-5 rounded-2xl bg-[#111118] border border-white/10 shadow-soft md:col-span-2">
+                <p class="cs-label mb-1">Herramientas</p>
+                <p class="cs-text">Figma, Brevo, Spark AR, Stable Diffusion, Adobe Suite (Ps, Ai, Ae, Me).</p>
             </div>
         </div>
     </section>
 
     <!-- MANUAL DE IDENTIDAD -->
     <section id="identidad" class="max-w-6xl mx-auto px-6 py-10 md:py-14">
-        <h2 class="text-3xl md:text-4xl font-nasalization mb-4">Manual de identidad visual</h2>
-        <p class="text-brand-text/80 mb-6">Manual de marca con paleta, tipografías, ilustraciones y usos del logo.</p>
+        <h2 class="cs-h2">Manual de identidad visual</h2>
+        <p class="cs-text mb-6">Manual de marca con paleta, tipografías, ilustraciones y usos del logo.</p>
         <div id="pdfViewer1"
             class="w-full max-w-6xl rounded-lg mx-auto scroll-custom shadow-soft"></div>
     </section>
@@ -149,12 +141,12 @@
     <!-- PÁGINA WEB -->
     <section class="max-w-6xl mx-auto px-6 py-10 md:py-14">
         <!-- Screen Landing 
-        <h2 class="text-3xl md:text-4xl font-nasalization mb-4">Landing page</h2>
+        <h2 class="cs-h2">Landing page</h2>
         <div class="justify-center">
             <img src="../assets/hexagramia/hexagramia_portada_desktop.png" alt="Captura de pantalla de la landing page"
                 class="w-full rounded-lg shadow-soft mb-6 cursor-pointer">
         </div> -->
-        <h2 id="video" class="text-4xl font-nasalization mb-2">Video demo - Landing</h3>
+        <h2 id="video" class="cs-h2">Video demo - Landing</h2>
         <div class="flex justify-center">
             <div class="shadow-soft py-2 rounded-2xl bg-brand-bg">
                 <video src="../assets/hexagramia/Hexagramia_demo.mp4" autoplay muted loop playsinline
@@ -167,8 +159,8 @@
     <section id="pantallas" class="max-w-6xl mx-auto px-6 py-10 md:py-14">
         <!-- Título y párrafo -->
         <div class="mb-8">
-            <h2 class="text-3xl md:text-4xl font-nasalization mb-4">Diseño de la app móvil</h2>
-            <p class="text-gray-600">Estas son algunas de las pantallas seleccionadas de la app móvil.</p>
+            <h2 class="cs-h2">Diseño de la app móvil</h2>
+            <p class="cs-text">Estas son algunas de las pantallas seleccionadas de la app móvil.</p>
         </div>
 
         <!-- Swiper -->
@@ -323,7 +315,7 @@
         <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <span>2025 — Maibel Romero</span>
             <div class="flex gap-4">
-                <a href="../index.html" class="hover:underline font-bold">Más proyectos</a>
+                <a href="../index.html" class="cs-link hover:underline">Más proyectos</a>
             </div>
         </div>
     </footer>

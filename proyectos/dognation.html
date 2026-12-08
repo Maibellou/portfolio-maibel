@@ -7,7 +7,10 @@
   <title>Dognation</title>
 
   <!-- Tipografías -->
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.typekit.net/iej4ifd.css">
 
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -15,17 +18,20 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { quicksand: ['Quicksand', 'sans-serif'] },
+          fontFamily: {
+            quicksand: ['finalsix', 'Inter', 'sans-serif'],
+            display: ['aquavit', 'Space Grotesk', 'Inter', 'sans-serif']
+          },
           colors: {
             dgn: {
-              bg: '#FCECE1',
+              bg: '#0a0a0f',
               primary: '#FF725C',
               secondary: '#FF9585',
-              text: '#232323'
+              text: '#f0f0f5'
             }
           },
           boxShadow: {
-            'soft': '0 10px 30px rgba(35,35,35,0.08)'
+            'soft': '0 10px 30px rgba(0,0,0,0.45)'
           }
         }
       }
@@ -34,38 +40,19 @@
   <link rel="stylesheet" href="../style_portfolio.css" />
 </head>
 
-<body class="bg-dgn-bg text-dgn-text font-quicksand antialiased relative overflow-x-hidden">
+<body class="cs-unified bg-dgn-bg text-dgn-text font-quicksand antialiased relative overflow-x-hidden">
 
-  <!-- FONDOS GRADIENTES -->
-  <div class="absolute -z-10 inset-0 overflow-hidden">
-    <!-- 1. Arriba izquierda -->
-    <div class="glow-blob animate-glow-1 -top-32 -left-16 w-72 h-72 md:w-96 md:h-96"
-      style="background:  rgba(255,149,133,0.25)"></div>
-
-    <!-- 2. Arriba derecha (más abajo) -->
-    <div class="glow-blob animate-glow-2 top-60 -right-20 w-64 h-64 md:w-140 md:h-140"
-      style="background:  rgba(255,149,133,0.25)"></div>
-
-    <!-- 3. Centro izquierda (más visible en desktop) -->
-    <div class="glow-blob animate-glow-3 top-1/3 left-0 w-64 h-64 md:w-96 md:h-96"
-      style="background:  rgba(255,149,133,0.25)"></div>
-
-    <!-- 4. Centro derecha -->
-    <div class="glow-blob animate-glow-1 top-1/2 right-0 w-64 h-64 md:w-96 md:h-96"
-      style="background:  rgba(255,149,133,0.25)"></div>
-
-    <!-- 5. Abajo izquierda (más arriba) -->
-    <div class="glow-blob animate-glow-2 bottom-80 -left-12 w-72 h-72 md:w-96 md:h-96"
-      style="background:  rgba(255,149,133,0.25)"></div>
-
-    <!-- 6. Abajo derecha (más abajo para separar) -->
-    <div class="glow-blob animate-glow-3 -bottom-40 -right-10 w-80 h-80 md:w-[28rem] md:h-[28rem]"
-      style="background:  rgba(255,149,133,0.25)"></div>
+  <div class="mesh-bg" aria-hidden="true">
+    <div class="mesh-blob mesh-blob--1"></div>
+    <div class="mesh-blob mesh-blob--2"></div>
+    <div class="mesh-blob mesh-blob--3"></div>
+    <div class="mesh-blob mesh-blob--4"></div>
   </div>
+  <div class="noise-overlay" aria-hidden="true"></div>
 
   <!-- Header-->
   <header class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between ">
-    <a href="../index.html" class="text-dgn-text/70 hover:text-dgn-text transition font-bold">← Volver a proyectos</a>
+    <a href="../index.html" class="cs-link">← Volver a proyectos</a>
   </header>
 
   <!-- HERO -->
@@ -73,26 +60,26 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
       <div>
-        <div class="inline-flex items-center gap-3 text-sm text-dgn-text/70 mb-4">
-          <span class="font-semibold">App mobile</span>
+        <div class="cs-eyebrow inline-flex items-center gap-3 mb-4">
+          <span>App mobile</span>
           <span class="opacity-40">•</span>
           <span>2025</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-bold leading-tight text-dgn-primary mb-4">Dognation</h1>
-        <p class="text-dgn-text/80 mb-6">
+        <h1 class="cs-h1">Dognation</h1>
+        <p class="cs-lead mb-6">
           Diseño de branding e interfaz de una app para mejorar la experiencia de adopción y donaciones para refugios de
           animales.
         </p>
 
         <!-- Tags  -->
         <div class="flex flex-wrap gap-2 mb-8">
-          <span class="text-lg text-dgn-text/80 font-bold">Diseño UX/UI • Identidad visual • Prototipado.</span>
+          <span class="cs-tags">Diseño UX/UI • Identidad visual • Prototipado.</span>
         </div>
 
         <!-- CTA -->
         <div class="flex flex-wrap items-center gap-3">
           <a href="#diseno"
-            class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-white bg-dgn-primary hover:bg-[#ff644c] transition shadow-soft">
+            class="cs-btn cs-btn--primary">
             Ver prototipo
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
               stroke="currentColor">
@@ -106,8 +93,8 @@
 
   <!-- SOBRE EL PROYECTO -->
   <section id="contexto" class="max-w-6xl mx-auto px-5 py-10 md:py-14">
-    <h2 class="text-2xl md:text-3xl font-bold text-dgn-primary mb-4">Sobre el proyecto</h2>
-    <p class="text-dgn-text/80 leading-relaxed mb-6">
+    <h2 class="cs-h2">Sobre el proyecto</h2>
+    <p class="cs-text mb-6">
       Dognation es un proyecto que busca facilitar la adopción responsable y la conexión entre refugios y donantes.
       Mi aporte se centró en el diseño de la app móvil, trabajando en la arquitectura de la información y la
       interfaz visual, además de la identidad visual para mantener coherencia entre la aplicación y la comunicación
@@ -115,25 +102,25 @@
     </p>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-      <div class="p-5 rounded-2xl bg-white/60 shadow-soft md:col-span-1">
-        <p class="text-sm text-alta-text/60 mb-1">Rol</p>
-        <p class="font-semibold">Branding & UX/UI Design.</p>
+      <div class="p-5 rounded-2xl bg-[#111118] border border-white/10 shadow-soft md:col-span-1">
+        <p class="cs-label mb-1">Rol</p>
+        <p class="cs-text">Branding & UX/UI Design.</p>
       </div>
-      <div class="p-5 rounded-2xl bg-white/60 shadow-soft md:col-span-1">
-        <p class="text-sm text-alta-text/60 mb-1">Alcance</p>
-        <p class="font-semibold">Identidad visual + Diseño y prototipado de la app.</p>
+      <div class="p-5 rounded-2xl bg-[#111118] border border-white/10 shadow-soft md:col-span-1">
+        <p class="cs-label mb-1">Alcance</p>
+        <p class="cs-text">Identidad visual + Diseño y prototipado de la app.</p>
       </div>
-      <div class="p-5 rounded-2xl bg-white/60 shadow-soft md:col-span-1">
-        <p class="text-sm text-alta-text/60 mb-1">Herramientas</p>
-        <p class="font-semibold">Figma e Illustrator.</p>
+      <div class="p-5 rounded-2xl bg-[#111118] border border-white/10 shadow-soft md:col-span-1">
+        <p class="cs-label mb-1">Herramientas</p>
+        <p class="cs-text">Figma e Illustrator.</p>
       </div>
     </div>
   </section>
 
   <!-- IDENTIDAD VISUAL -->
   <section id="identidad" class="max-w-6xl mx-auto px-6 py-2 md:py-14">
-    <h2 class="text-2xl md:text-3xl font-bold text-dgn-primary mb-4">Identidad visual</h2>
-    <p class="text-dgn-text/80 leading-relaxed mb-6">
+    <h2 class="cs-h2">Identidad visual</h2>
+    <p class="cs-text mb-6">
       Manual de identidad con paleta de colores, tipografía y usos del logo.
     </p>
 
@@ -143,8 +130,8 @@
     <!-- Botón Ver PDF -->
     <div class="items-center flex flex-col gap-4">
       <a href="../assets/dognation/dognation_manual_de_Identidad.pdf" target="_blank"
-        class="inline-flex items-center gap-2 px-5 py-3 my-5 rounded-full text-white bg-dgn-primary hover:bg-[#ff644c] transition shadow-soft">
-        Ver PDF <span class="font-bold">→</span>
+        class="cs-btn cs-btn--primary my-5">
+        Ver PDF <span>→</span>
       </a>
     </div>
 
@@ -152,8 +139,8 @@
 
   <!-- DISEÑO / PROTOTIPO -->
   <section id="diseno" class="max-w-6xl mx-auto px-6 py-2 md:py-3">
-    <h2 class="text-2xl md:text-3xl font-bold text-dgn-primary mb-4">Diseño — Prototipo interactivo</h2>
-    <p class="text-dgn-text/80 leading-relaxed mb-6">
+    <h2 class="cs-h2">Diseño — Prototipo interactivo</h2>
+    <p class="cs-text mb-6">
       Prototipo navegable de la app en Figma. Recomendado ver en modo pantalla completa.
     </p>
     <div class="flex flex-col items-center gap-4 w-full">
@@ -180,7 +167,7 @@
         <!-- CTA -->
         <a href="https://www.figma.com/proto/UAqzj7Qd766Y2SBNj0ijMw/Dognation?page-id=0%3A1&node-id=254-1335&viewport=390%2C411%2C0.34&t=w1QCUBPyZdT33y4D-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=254%3A1335&show-proto-sidebar=1"
           target="_blank"
-          class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-white bg-dgn-primary hover:bg-[#ff644c] transition shadow-soft">
+          class="cs-btn cs-btn--primary">
           Abrir prototipo
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -195,7 +182,7 @@
     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
       <span>2025 Dognation — Maibel Romero</span>
       <div class="flex gap-4">
-        <a href="../index.html" class="hover:underline font-bold">Más proyectos</a>
+        <a href="../index.html" class="cs-link hover:underline">Más proyectos</a>
       </div>
     </div>
   </footer>

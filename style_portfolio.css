@@ -131,3 +131,85 @@
 .animate-glow-1 { animation: float-slow-1 20s ease-in-out infinite; }
 .animate-glow-2 { animation: float-slow-2 24s ease-in-out infinite; }
 .animate-glow-3 { animation: float-slow-3 28s ease-in-out infinite; }
+
+/* ============================================================
+   UNIFIED CASE STUDY BASE — mismo fondo y tipografía que el home
+   (body.cs-unified). Cada proyecto conserva sus colores de acento.
+   ============================================================ */
+body.cs-unified {
+  background-color: #0a0a0f;
+  color: #f0f0f5;
+  font-family: 'finalsix', 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cs-unified .mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #0a0a0f;
+}
+
+.cs-unified .mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  will-change: transform;
+}
+
+.cs-unified .mesh-blob--1 { width: 700px; height: 700px; top: -200px; left: -200px; background: rgba(86, 0, 0, 0.22); animation: float-slow-1 18s ease-in-out infinite; }
+.cs-unified .mesh-blob--2 { width: 500px; height: 500px; top: 30%; right: -150px; background: rgba(86, 0, 0, 0.16); animation: float-slow-2 22s ease-in-out infinite; }
+.cs-unified .mesh-blob--3 { width: 600px; height: 600px; bottom: 10%; left: 10%; background: rgba(189, 28, 28, 0.07); opacity: 0.7; animation: float-slow-3 26s ease-in-out infinite; }
+.cs-unified .mesh-blob--4 { width: 450px; height: 450px; bottom: -100px; right: 20%; background: rgba(189, 28, 28, 0.05); animation: float-slow-1 20s ease-in-out infinite reverse; }
+
+.cs-unified .noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-unified .mesh-blob { animation: none; }
+}
+
+/* ── UNIFIED TYPE SCALE + BUTTONS (bordó del home) ───────── */
+.cs-unified {
+  --cs-accent: #560000;
+  --cs-accent-2: #bd1c1c;
+  --cs-accent-text: #e05a5a;   /* bordó claro legible sobre #0a0a0f */
+  --cs-text: #f0f0f5;
+  --cs-text-mid: rgba(240, 240, 245, 0.72);
+  --cs-text-dim: rgba(240, 240, 245, 0.5);
+  --cs-border: rgba(255, 255, 255, 0.08);
+  --cs-border-hover: rgba(255, 255, 255, 0.18);
+  --cs-display: 'aquavit', 'Space Grotesk', 'Inter', sans-serif;
+  --cs-body: 'finalsix', 'Inter', sans-serif;
+}
+
+.cs-h1 { font-family: var(--cs-display); font-weight: 700; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; color: var(--cs-text); margin-bottom: 1.5rem; }
+.cs-h2 { font-family: var(--cs-display); font-weight: 700; font-size: clamp(1.75rem, 3.5vw, 2.75rem); line-height: 1.15; color: var(--cs-text); margin-bottom: 1.25rem; }
+.cs-h3 { font-family: var(--cs-display); font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.25; color: var(--cs-text); margin-bottom: 0.75rem; }
+.cs-eyebrow { font-family: var(--cs-body); font-weight: 600; font-size: 0.875rem; letter-spacing: 0.02em; color: var(--cs-text-dim); }
+.cs-lead { font-family: var(--cs-body); font-size: 1.125rem; line-height: 1.7; color: var(--cs-text-mid); }
+.cs-text { font-family: var(--cs-body); font-size: 1.0625rem; line-height: 1.75; color: var(--cs-text-mid); }
+.cs-tags { font-family: var(--cs-body); font-weight: 600; font-size: 1rem; line-height: 1.6; color: var(--cs-text); }
+.cs-label { font-family: var(--cs-body); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-accent-text); }
+.cs-link { color: var(--cs-accent-text); transition: color 0.2s; }
+.cs-link:hover { color: var(--cs-text); }
+.cs-accent { color: var(--cs-accent-text); }
+
+.cs-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--cs-body); font-size: 0.95rem; font-weight: 600;
+  padding: 0.8rem 1.6rem; border-radius: 14px; cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+.cs-btn--primary { background: var(--cs-accent); color: #fff; border: 1px solid transparent; box-shadow: 0 4px 24px rgba(189, 28, 28, 0.3); }
+.cs-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(189, 28, 28, 0.45); }
+.cs-btn--ghost { background: transparent; color: var(--cs-text-mid); border: 1px solid var(--cs-border); }
+.cs-btn--ghost:hover { color: var(--cs-text); border-color: var(--cs-border-hover); transform: translateY(-2px); }

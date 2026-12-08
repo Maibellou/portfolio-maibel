@@ -9,9 +9,10 @@
     <!-- Tipografía -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&family=Urbanist:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/iej4ifd.css">
+    <!-- Solo para la muestra tipográfica de la marca -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Urbanist:wght@700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -20,8 +21,10 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        urbanist: ['Urbanist', 'sans-serif'],
-                        robotoslab: ['Roboto Slab', 'serif'],
+                        'brand-robotoslab': ['Roboto Slab', 'serif'],
+                        'brand-urbanist': ['Urbanist', 'sans-serif'],
+                        urbanist: ['finalsix', 'Inter', 'sans-serif'],
+                        robotoslab: ['aquavit', 'Space Grotesk', 'Inter', 'sans-serif'],
                     },
                     colors: {
                         geo: {
@@ -29,7 +32,10 @@
                             secondary: '#376DA9',
                             accent: '#784212',
                             neutral: '#6D6D6D',
-                            bg: '#F8FAFC' // Light bluish gray background
+                            bg: '#0a0a0f',
+                            text: '#f0f0f5',
+                            surface: '#111118',
+                            light: '#8CBBE8' // azul claro para texto/iconos sobre fondo oscuro
                         }
                     },
                     boxShadow: { 'soft': '0 10px 30px rgba(0, 79, 113, 0.08)' }
@@ -40,38 +46,20 @@
     <link rel="stylesheet" href="../style_portfolio.css" />
 </head>
 
-<body class="bg-geo-bg text-geo-neutral font-urbanist antialiased relative overflow-x-hidden">
+<body class="cs-unified bg-geo-bg text-geo-text font-urbanist antialiased relative overflow-x-hidden">
 
-    <!-- FONDOS GRADIENTES -->
-    <div class="absolute -z-10 inset-0 overflow-hidden opacity-80">
-        <!-- 1. Arriba izquierda -->
-        <div class="glow-blob animate-glow-1 -top-32 -left-16 w-72 h-72 md:w-96 md:h-96"
-            style="background: rgba(55, 109, 169, 0.25)"></div>
-
-        <!-- 2. Arriba derecha -->
-        <div class="glow-blob animate-glow-2 top-60 -right-20 w-64 h-64 md:w-140 md:h-140"
-            style="background: rgba(0, 79, 113, 0.20)"></div>
-
-        <!-- 3. Centro izquierda -->
-        <div class="glow-blob animate-glow-3 top-1/3 left-0 w-64 h-64 md:w-96 md:h-96"
-            style="background: rgba(120, 66, 18, 0.15)"></div>
-
-        <!-- 4. Centro derecha -->
-        <div class="glow-blob animate-glow-1 top-1/2 right-0 w-64 h-64 md:w-96 md:h-96"
-            style="background: rgba(55, 109, 169, 0.2)"></div>
-
-        <!-- 5. Abajo izquierda -->
-        <div class="glow-blob animate-glow-2 bottom-80 -left-12 w-72 h-72 md:w-96 md:h-96"
-            style="background: rgba(0, 79, 113, 0.25)"></div>
-
-        <!-- 6. Abajo derecha -->
-        <div class="glow-blob animate-glow-3 -bottom-40 -right-10 w-80 h-80 md:w-[28rem] md:h-[28rem]"
-            style="background: rgba(55, 109, 169, 0.2)"></div>
+    <!-- FONDO UNIFICADO -->
+    <div class="mesh-bg" aria-hidden="true">
+        <div class="mesh-blob mesh-blob--1"></div>
+        <div class="mesh-blob mesh-blob--2"></div>
+        <div class="mesh-blob mesh-blob--3"></div>
+        <div class="mesh-blob mesh-blob--4"></div>
     </div>
+    <div class="noise-overlay" aria-hidden="true"></div>
 
     <!-- Header -->
     <header class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
-        <a href="../index.html" class="text-geo-primary hover:text-geo-secondary transition font-bold">← Volver a
+        <a href="../index.html" class="cs-link">← Volver a
             proyectos</a>
     </header>
 
@@ -80,31 +68,31 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
             <div>
                 <!-- Título: nombre + breve descripcion -->
-                <div class="inline-flex items-center gap-3 text-sm text-geo-primary mb-4">
-                    <span class="font-semibold">Proyecto web</span>
+                <div class="cs-eyebrow inline-flex items-center gap-3 mb-4">
+                    <span>Proyecto web</span>
                     <span class="opacity-40">•</span>
                     <span>2026</span>
                 </div>
 
-                <h1 class="text-4xl md:text-5xl leading-tight mb-4 font-robotoslab text-geo-primary font-bold">
+                <h1 class="cs-h1">
                     Geofractatl
                 </h1>
 
-                <p class="text-geo-neutral text-lg mb-6 leading-relaxed">
+                <p class="cs-lead mb-6">
                     Diseño UI y desarrollo frontend para una consultora de ingeniería en recursos hídricos. Un proyecto
                     enfocado en estructurar y presentar información técnica de manera clara y accesible, optimizando
                     la velocidad y la independencia de la infraestructura.
                 </p>
 
                 <!-- Tags (pills con color de marca) -->
-                <div class="flex flex-wrap gap-2 mb-8 text-geo-primary">
-                    <span class="text-lg font-bold">Diseño UI • Frontend Development</span>
+                <div class="flex flex-wrap gap-2 mb-8">
+                    <span class="cs-tags">Diseño UI • Frontend Development</span>
                 </div>
 
                 <!-- CTA -->
                 <div class="flex flex-wrap items-center gap-3">
                     <a href="https://www.geofractatl.com/" target="_blank"
-                        class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white bg-geo-primary hover:bg-geo-secondary transition shadow-soft font-semibold">
+                        class="cs-btn cs-btn--primary">
                         Visitar sitio web
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
@@ -135,15 +123,15 @@
 
     <!-- SOBRE EL PROYECTO -->
     <section class="max-w-6xl mx-auto px-6 py-10 md:py-14">
-        <h2 class="text-3xl md:text-4xl font-robotoslab font-bold text-geo-primary mb-6">Sobre el proyecto</h2>
+        <h2 class="cs-h2">Sobre el proyecto</h2>
 
         <div class="max-w-4xl">
-            <p class="text-geo-neutral text-lg leading-relaxed mb-6">
+            <p class="cs-text mb-6">
                 Geofractatl necesitaba una presencia digital que transmitiera la misma precisión que aplican en sus
                 estudios hidrológicos. Partiendo de una identidad de marca ya definida, mi trabajo consistió en diseñar
                 la interfaz y desarrollar la web desde cero, priorizando la claridad técnica y el rendimiento.
             </p>
-            <p class="text-geo-neutral text-lg leading-relaxed mb-6">
+            <p class="cs-text mb-6">
                 Para evitar cargas innecesarias y asegurar que el sitio fuera rápido, armé la estructura utilizando Vite
                 con Vanilla CSS y JavaScript. Además, resolví la lógica de
                 contacto configurando Serverless Functions para asegurar un flujo de comunicación directo y eficiente.
@@ -151,29 +139,29 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-10">
-            <div class="p-5 rounded-2xl bg-white shadow-soft md:col-span-1 border border-geo-primary/10">
-                <p class="text-sm text-geo-secondary mb-1">Rol</p>
-                <p class="font-semibold text-geo-primary">UI Design & Frontend Developer</p>
+            <div class="p-5 rounded-2xl bg-[#111118] shadow-soft md:col-span-1 border border-white/10">
+                <p class="cs-label mb-1">Rol</p>
+                <p class="cs-text">UI Design & Frontend Developer</p>
             </div>
-            <div class="p-5 rounded-2xl bg-white shadow-soft md:col-span-1 border border-geo-primary/10">
-                <p class="text-sm text-geo-secondary mb-1">Alcance</p>
-                <p class="font-semibold text-geo-primary">Landing page corporativa, UI, front-end</p>
+            <div class="p-5 rounded-2xl bg-[#111118] shadow-soft md:col-span-1 border border-white/10">
+                <p class="cs-label mb-1">Alcance</p>
+                <p class="cs-text">Landing page corporativa, UI, front-end</p>
             </div>
-            <div class="p-5 rounded-2xl bg-white shadow-soft md:col-span-2 border border-geo-primary/10">
-                <p class="text-sm text-geo-secondary mb-1">Herramientas</p>
-                <p class="font-semibold text-geo-primary">Antigravity - HTML, CSS, JavaScript, Vite y Vercel.
+            <div class="p-5 rounded-2xl bg-[#111118] shadow-soft md:col-span-2 border border-white/10">
+                <p class="cs-label mb-1">Herramientas</p>
+                <p class="cs-text">Antigravity - HTML, CSS, JavaScript, Vite y Vercel.
                 </p>
             </div>
         </div>
     </section>
 
     <!-- ARQUITECTURA DE LA INFORMACIÓN -->
-    <section class="bg-white/50 py-10 md:py-14 border-y border-geo-primary/10">
+    <section class="bg-[#111118] py-10 md:py-14 border-y border-white/10">
         <div class="max-w-6xl mx-auto px-6">
-            <h2 class="text-3xl md:text-4xl font-robotoslab font-bold text-geo-primary mb-6">Arquitectura de la
+            <h2 class="cs-h2">Arquitectura de la
                 información</h2>
             <div class="max-w-4xl">
-                <p class="text-geo-neutral text-lg leading-relaxed">
+                <p class="cs-text">
                     El sitio fue estructurado como una landing page robusta. Cada sección fue pensada para guiar al
                     usuario a través de un funnel técnico: desde la presentación de la empresa, pasando por el detalle
                     de los servicios (como modelación hidráulica o diseño de obras), hasta culminar en la metodología de
@@ -186,31 +174,31 @@
 
     <!-- IDENTIDAD VISUAL -->
     <section class="max-w-6xl mx-auto px-6 py-10 md:py-14">
-        <h2 class="text-3xl md:text-4xl font-robotoslab font-bold text-geo-primary mb-6">Identidad visual</h2>
+        <h2 class="cs-h2">Identidad visual</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-center">
             <!-- Izquierda: Paleta y Tipografía -->
             <div class="order-2 md:order-1 flex flex-col gap-12">
                 <!-- Color Palette display -->
                 <div class="flex flex-wrap gap-6">
                     <div class="flex flex-col items-center gap-3">
-                        <div class="w-16 h-16 rounded-full bg-geo-primary shadow-soft border border-geo-primary/10">
+                        <div class="w-16 h-16 rounded-full bg-geo-primary shadow-soft border border-white/10">
                         </div>
-                        <span class="text-sm font-semibold text-geo-neutral">#004F71</span>
+                        <span class="text-sm font-semibold text-white/70">#004F71</span>
                     </div>
                     <div class="flex flex-col items-center gap-3">
-                        <div class="w-16 h-16 rounded-full bg-geo-secondary shadow-soft border border-geo-primary/10">
+                        <div class="w-16 h-16 rounded-full bg-geo-secondary shadow-soft border border-white/10">
                         </div>
-                        <span class="text-sm font-semibold text-geo-neutral">#376DA9</span>
+                        <span class="text-sm font-semibold text-white/70">#376DA9</span>
                     </div>
                     <div class="flex flex-col items-center gap-3">
-                        <div class="w-16 h-16 rounded-full bg-geo-accent shadow-soft border border-geo-primary/10">
+                        <div class="w-16 h-16 rounded-full bg-geo-accent shadow-soft border border-white/10">
                         </div>
-                        <span class="text-sm font-semibold text-geo-neutral">#784212</span>
+                        <span class="text-sm font-semibold text-white/70">#784212</span>
                     </div>
                     <div class="flex flex-col items-center gap-3">
-                        <div class="w-16 h-16 rounded-full bg-geo-neutral shadow-soft border border-geo-primary/10">
+                        <div class="w-16 h-16 rounded-full bg-geo-neutral shadow-soft border border-white/10">
                         </div>
-                        <span class="text-sm font-semibold text-geo-neutral">#6D6D6D</span>
+                        <span class="text-sm font-semibold text-white/70">#6D6D6D</span>
                     </div>
                 </div>
 
@@ -218,18 +206,18 @@
                 <div class="flex flex-col gap-6">
                     <!-- Roboto Slab -->
                     <div class="flex items-center gap-6">
-                        <div class="text-6xl font-robotoslab text-geo-primary font-bold leading-none">Aa</div>
+                        <div class="text-6xl font-brand-robotoslab text-geo-light font-bold leading-none">Aa</div>
                         <div>
-                            <p class="text-xl font-robotoslab font-bold text-geo-primary mb-1">Roboto Slab</p>
-                            <p class="text-sm text-geo-neutral">Títulos y jerarquía</p>
+                            <p class="text-xl font-brand-robotoslab font-bold text-geo-light mb-1">Roboto Slab</p>
+                            <p class="text-sm text-white/70">Títulos y jerarquía</p>
                         </div>
                     </div>
                     <!-- Urbanist -->
                     <div class="flex items-center gap-6">
-                        <div class="text-6xl font-urbanist text-geo-primary font-bold leading-none">Aa</div>
+                        <div class="text-6xl font-brand-urbanist text-geo-light font-bold leading-none">Aa</div>
                         <div>
-                            <p class="text-xl font-urbanist font-bold text-geo-primary mb-1">Urbanist</p>
-                            <p class="text-sm text-geo-neutral">Lectura técnica y párrafos</p>
+                            <p class="text-xl font-brand-urbanist font-bold text-geo-light mb-1">Urbanist</p>
+                            <p class="text-sm text-white/70">Lectura técnica y párrafos</p>
                         </div>
                     </div>
                 </div>
@@ -237,16 +225,16 @@
 
             <!-- Derecha: Texto -->
             <div class="order-1 md:order-2">
-                <p class="text-geo-neutral text-lg leading-relaxed mb-6">
+                <p class="cs-text mb-6">
                     El equipo me entregó un manual de marca que integra los conceptos de ingeniería, tierra y agua. En
                     el diseño UI, implementé esta paleta respetando su jerarquía funcional: utilicé los tonos azules
                     para los elementos interactivos y la confianza tecnológica, mientras que el gris y el café se
                     aplicaron para darle solidez visual a la estructura.
                 </p>
-                <p class="text-geo-neutral text-lg leading-relaxed">
-                    La tipografía <span class="font-robotoslab font-bold text-geo-primary">Roboto Slab</span> me
+                <p class="cs-text">
+                    La tipografía <span class="font-brand-robotoslab font-bold text-geo-light">Roboto Slab</span> me
                     permitió darle carácter y peso a los títulos, combinada con <span
-                        class="font-urbanist font-bold text-geo-primary">Urbanist</span> para asegurar una lectura
+                        class="font-brand-urbanist font-bold text-geo-light">Urbanist</span> para asegurar una lectura
                     cómoda en los bloques de texto técnico.
                 </p>
             </div>
@@ -255,32 +243,32 @@
 
     <!-- DISEÑO DE INTERFAZ -->
     <section class="max-w-6xl mx-auto px-6 py-10 md:py-14">
-        <h2 class="text-3xl md:text-4xl font-robotoslab font-bold text-geo-primary mb-4">Diseño de interfaz</h2>
-        <p class="text-geo-neutral text-lg leading-relaxed mb-10 max-w-4xl">
+        <h2 class="cs-h2">Diseño de interfaz</h2>
+        <p class="cs-text mb-10 max-w-4xl">
             Propuesta visual completa y manual de identidad para el desarrollo de la plataforma de ingeniería de
             recursos hídricos.
         </p>
 
         <!-- PDF -->
         <div id="pdfViewer"
-            class="w-full max-w-6xl rounded-lg mx-auto shadow-soft border border-geo-primary/10 bg-white/50"></div>
+            class="w-full max-w-6xl rounded-lg mx-auto shadow-soft border border-white/10 bg-[#111118]"></div>
 
         <!-- Botón Ver PDF -->
         <div class="items-center flex flex-col gap-4">
             <a href="../assets/geofractatl/geofractatl_web.pdf" target="_blank"
-                class="inline-flex items-center gap-2 px-6 py-3 my-6 rounded-full text-white bg-geo-primary hover:bg-geo-secondary transition shadow-soft font-semibold">
-                Ver PDF <span class="font-bold">→</span>
+                class="cs-btn cs-btn--primary my-6">
+                Ver PDF <span>→</span>
             </a>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="max-w-6xl mx-auto px-6 py-12 text-sm text-geo-neutral mt-10 border-t border-geo-primary/10">
+    <footer class="max-w-6xl mx-auto px-6 py-12 text-sm text-white/70 mt-10 border-t border-white/10">
         <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <span>2024 Geofractatl — Maibel Romero</span>
             <div class="flex gap-4">
                 <a href="../index.html"
-                    class="text-geo-primary hover:text-geo-secondary hover:underline font-bold transition">Más
+                    class="cs-link hover:underline">Más
                     proyectos</a>
             </div>
         </div>
